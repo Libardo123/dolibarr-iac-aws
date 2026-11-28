@@ -40,7 +40,7 @@ resource "aws_ecs_task_definition" "dolibarr" {
   container_definitions = jsonencode([
     {
       name      = "dolibarr"
-      image     = "dolibarr/dolibarr:latest"
+      image     = "dolibarr/dolibarr:19.0.3"
       essential = true
       portMappings = [
         {
@@ -50,13 +50,17 @@ resource "aws_ecs_task_definition" "dolibarr" {
         }
       ]
       environment = [
+        { name = "DOLI_DB_TYPE", value = "mysqli" },
         { name = "DOLI_DB_HOST", value = aws_db_instance.mariadb.address },
+        { name = "DOLI_DB_HOST_PORT", value = "3306" },
         { name = "DOLI_DB_PORT", value = "3306" },
         { name = "DOLI_DB_NAME", value = var.db_name },
         { name = "DOLI_DB_USER", value = var.db_username },
         { name = "DOLI_DB_PASSWORD", value = var.db_password },
         { name = "DOLI_ADMIN_LOGIN", value = "admin" },
-        { name = "DOLI_ADMIN_PASSWORD", value = var.db_password }
+        { name = "DOLI_ADMIN_PASSWORD", value = var.db_password },
+        { name = "DOLI_INSTALL_AUTO", value = "0" },
+        { name = "DOLI_PROD", value = "0" }
       ]
       logConfiguration = {
         logDriver = "awslogs"

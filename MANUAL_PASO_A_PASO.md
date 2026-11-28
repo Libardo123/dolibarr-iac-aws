@@ -33,3 +33,13 @@
 - Se crearon los archivos modulares en Terraform:
   - `versions.tf`, `variables.tf`, `network.tf`, `rds.tf`, `ecs.tf`, `monitoring.tf`, `outputs.tf`, `terraform.tfvars.example`, `.gitignore`.
 - Arquitectura: **ECS Fargate** (`dolibarr/dolibarr:latest`) + **RDS MariaDB** (`db.t3.micro`) + **CloudWatch** (Logs, Dashboard y Alarma CPU > 80%).
+
+## Paso 6: Despliegue en AWS y CI/CD en GitHub Actions
+- Se ejecutó `terraform init`, `terraform validate` y `terraform apply` creando **12 recursos** en AWS (ECS Fargate, RDS MariaDB, CloudWatch Logs, Dashboard y Alarma CPU > 80%).
+- Se subió el repositorio a GitHub (`Libardo123/dolibarr-iac-aws`) y el pipeline de **GitHub Actions** pasó en verde ✅ (`26s`).
+- Imágenes de referencia: `media_1795834638211_0a649ef0.png`, `media_1795834735421_f1b32d8a.png`.
+
+## Paso 7: Diagnóstico y corrección de conexión Dolibarr ↔ RDS
+- Error inicial: HTTP `202` / `Failed to connect` en `dolibarr/dolibarr:latest` (PHP 8.5).
+- Correcciones progresivas sin destruir la BD: se añadió `DOLI_INSTALL_AUTO=1`, `DOLI_DB_TYPE=mysqli`, `DOLI_DB_HOST_PORT=3306`, regla de VPC en `network.tf` y se fijó la imagen estable `dolibarr/dolibarr:19.0.3`.
+- Imágenes de referencia: `media_1795837611774_7f2be9e2.jpg`, `media_1795837873913_95c852da.jpg`.

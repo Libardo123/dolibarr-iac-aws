@@ -40,11 +40,11 @@ resource "aws_security_group" "rds_mariadb" {
   vpc_id      = data.aws_vpc.default.id
 
   ingress {
-    description     = "MySQL desde ECS"
-    from_port       = 3306
-    to_port         = 3306
-    protocol        = "tcp"
-    security_groups = [aws_security_group.ecs_dolibarr.id]
+    description = "MySQL desde la VPC privada"
+    from_port   = 3306
+    to_port     = 3306
+    protocol    = "tcp"
+    cidr_blocks = [data.aws_vpc.default.cidr_block]
   }
 
   egress {
